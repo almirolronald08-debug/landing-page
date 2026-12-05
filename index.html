@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Treats | Handcrafted Desserts &amp; Baked Goods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,700;0,900;1,300&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Roboto', sans-serif;
+      color: #1f2937;
+      background-color: #ffffff;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .hero-wrapper {
+      width: 100%;
+      background-color: #1f2937;
+      color: #f9faf8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      color: #f9faf8;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 64px 0 80px;
+    }
+
+    .hero-text {
+      flex: 1 1 320px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #f9faf8;
+      margin-bottom: 16px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #e5e7eb;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: #1e40af;
+    }
+
+    .hero-image {
+      flex: 1 1 320px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 460px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .info-section {
+      padding: 64px 24px 80px;
+      text-align: center;
+    }
+
+    .info-section h2 {
+      font-size: 36px;
+      font-weight: 900;
+      color: #1f2937;
+      margin-bottom: 40px;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .card {
+      flex: 1 1 210px;
+      max-width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 4px solid #1d4ed8;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 15px;
+      line-height: 1.45;
+      color: #374151;
+    }
+
+    .quote-section {
+      width: 100%;
+      background-color: #e5e7eb;
+      padding: 80px 24px;
+    }
+
+    .quote-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .quote-text {
+      font-size: 28px;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.4;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+
+    .quote-author {
+      text-align: right;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .cta-section {
+      padding: 72px 24px;
+    }
+
+    .cta-banner {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 44px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-text h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cta-text p {
+      font-size: 16px;
+      color: #f9faf8;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 10px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus {
+      background-color: #ffffff;
+      color: #1d4ed8;
+    }
+
+    .footer {
+      margin-top: auto;
+      width: 100%;
+      background-color: #1f2937;
+      color: #f9faf8;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: left;
+        padding: 40px 0 56px;
+        gap: 28px;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+
+      .hero-image img {
+        height: 240px;
+      }
+
+      .info-section h2 {
+        font-size: 28px;
+      }
+
+      .card {
+        flex: 1 1 150px;
+        max-width: 100%;
+      }
+
+      .quote-text {
+        font-size: 22px;
+      }
+
+      .cta-banner {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-wrapper">
+    <div class="container">
+      <header class="navbar">
+        <a href="#" class="logo">Sweet Treats</a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#order">Order Now</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Sweetness baked fresh every day</h1>
+          <p>
+            Indulge in handcrafted cookies, rich fudge brownies, and decadent
+            cupcakes made from scratch with real butter, premium cocoa, and
+            warm homemade care.
+          </p>
+          <a href="#order" class="btn-primary">Order Now</a>
+        </div>
+        <div class="hero-image">
+          <img
+            src="image_febc78.png"
+            alt="Fudge brownie drizzled with chocolate sauce alongside whipped cream and fresh strawberries"
+          />
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <main>
+    <section id="menu" class="info-section container">
+      <h2>Signature Baked Favorites</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <img
+            src="image_feb4bc.png"
+            alt="Stack of chocolate crinkle cookies dusted in powdered sugar"
+          />
+          <h3>Chocolate Crinkles</h3>
+          <p>
+            Fudgy dark cocoa centers rolled in snowy powdered sugar with a
+            soft, brownie-like chew.
+          </p>
+        </article>
+
+        <article class="card">
+          <img
+            src="image_feb89c.jpg"
+            alt="Plate of thick golden-brown chocolate chip cookies"
+          />
+          <h3>Classic Choco Chip</h3>
+          <p>
+            Crisp golden edges and gooey centers loaded with semi-sweet
+            chocolate chunks.
+          </p>
+        </article>
+
+        <article class="card">
+          <img
+            src="image_febbda.png"
+            alt="Dark chocolate cupcake topped with cookies-and-cream frosting, chocolate drizzle, and a sandwich cookie"
+          />
+          <h3>Cookies &amp; Cream Cupcake</h3>
+          <p>
+            Moist dark chocolate cake crowned with crushed cookie buttercream
+            and fudge drizzle.
+          </p>
+        </article>
+
+        <article class="card">
+          <img
+            src="image_febc78.png"
+            alt="Rich chocolate brownie topped with warm chocolate drizzle, whipped cream, and strawberries"
+          />
+          <h3>Berry Fudge Brownie</h3>
+          <p>
+            Warm, dense chocolate brownie finished with velvety ganache,
+            whipped cream, and fresh strawberries.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="quote-section">
+      <div class="quote-container">
+        <blockquote class="quote-text">
+          “Every box from Sweet Treats tastes like it just came out of the
+          oven. Their chocolate crinkles and berry fudge brownies are always
+          the first thing to disappear at our family gatherings!”
+        </blockquote>
+        <p class="quote-author">— Camille R., Regular Customer</p>
+      </div>
+    </section>
+
+    <section id="order" class="cta-section container">
+      <div class="cta-banner">
+        <div class="cta-text">
+          <h3>Craving something sweet?</h3>
+          <p>
+            Pre-order your custom dessert box today for same-day pickup or
+            local delivery.
+          </p>
+        </div>
+        <a href="#menu" class="btn-outline">Order Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Copyright &copy; Sweet Treats 2026 &bull; Built for The Odin Project
+  </footer>
+</body>
+</html>
